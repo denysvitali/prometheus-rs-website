@@ -12,6 +12,8 @@
     body { display: grid; place-items: center; min-height: 100vh; font-family: system-ui, sans-serif; }
     #post { width: min(550px, 92vw); }
     a { color: inherit; }
+    /* Match the embed's own scheme, or browsers paint an opaque backdrop behind its rounded corners. */
+    #post iframe { color-scheme: light; }
     .credit { position: fixed; right: 12px; bottom: 10px; font-size: 12px; opacity: .6; text-decoration: none; }
     .credit:hover { opacity: 1; }
   </style>
