@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>prometheus-rs</title>
+  <style>
+    :root { --bg: #fff; --fg: #000; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #000; --fg: #fff; } }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--fg); }
+    body { display: grid; place-items: center; min-height: 100vh; font-family: system-ui, sans-serif; }
+    #post { width: min(550px, 92vw); }
+    a { color: inherit; }
+  </style>
+</head>
+<body>
+  <main id="post">
+    <a href="https://x.com/bwplotka/status/2127725781396681097">View the post on X</a>
+  </main>
+  <script>
+    const POST_ID = "2127725781396681097";
+    const dark = matchMedia("(prefers-color-scheme: dark)");
+    const el = document.getElementById("post");
+    const fallback = el.innerHTML;
+
+    function render() {
+      if (!window.twttr?.widgets) return;
+      el.innerHTML = "";
+      twttr.widgets
+        .createTweet(POST_ID, el, { theme: dark.matches ? "dark" : "light", dnt: true, align: "center" })
+        .then((node) => { if (!node) el.innerHTML = fallback; });
+    }
+
+    window.twttr = (function (d, s, id) {
+      const t = window.twttr || {};
+      if (d.getElementById(id)) return t;
+      const js = d.createElement(s);
+      js.id = id;
+      js.async = true;
+      js.src = "https://platform.twitter.com/widgets.js";
+      d.head.appendChild(js);
+      t._e = [];
+      t.ready = (f) => t._e.push(f);
+      return t;
+    })(document, "script", "twitter-wjs");
+
+    twttr.ready(render);
+    dark.addEventListener("change", render);
+  </script>
+</body>
+</html>
