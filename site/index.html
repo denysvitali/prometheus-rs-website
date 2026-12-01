@@ -12,12 +12,15 @@
     body { display: grid; place-items: center; min-height: 100vh; font-family: system-ui, sans-serif; }
     #post { width: min(550px, 92vw); }
     a { color: inherit; }
+    .credit { position: fixed; right: 12px; bottom: 10px; font-size: 12px; opacity: .6; text-decoration: none; }
+    .credit:hover { opacity: 1; }
   </style>
 </head>
 <body>
   <main id="post">
     <a href="https://x.com/bwplotka/status/2127725781396681097">View the post on X</a>
   </main>
+  <a class="credit" href="https://denv.it">denv.it</a>
   <script>
     const POST_ID = "2127725781396681097";
     const dark = matchMedia("(prefers-color-scheme: dark)");
